@@ -1,13 +1,5 @@
-# Python / local environments
-.venv/
-venv/
-__pycache__/
-*.py[cod]
-*.egg-info/
-.pytest_cache/
-.mypy_cache/
-.coverage
-htmlcov/
+# Rust build output
+/target/
 
 # Build outputs, reports and release archives (publish archives via Releases)
 /dist/
@@ -57,7 +49,3 @@ secrets.json
 Thumbs.db
 Desktop.ini
 .DS_Store
-
-# Preserve all upstream notices, including source archive names used as folders
-!/licenses/
-!/licenses/**

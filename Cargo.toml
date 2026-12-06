@@ -1,0 +1,41 @@
+[package]
+name = "simple-psd-mascot"
+version = "1.1.0"
+edition = "2021"
+description = "A Windows desktop mascot with PSD layer support"
+license = "MIT"
+repository = "https://github.com/Mat0Yashi81/Simple-PSD-Mascot"
+default-run = "simple-psd-mascot"
+
+[features]
+release-tools = ["dep:zip"]
+
+[[bin]]
+name = "release-tools"
+path = "src/bin/release_tools.rs"
+required-features = ["release-tools"]
+
+[dependencies]
+eframe = { version = "0.29.1", default-features = false, features = ["glow"] }
+raw-window-handle = "0.6"
+psd = { path = "vendor/psd" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+caseless = "0.2"
+rfd = { version = "0.15", default-features = false }
+rodio = "0.20"
+rand = "0.8"
+png = "0.17"
+moxcms = "0.8"
+tray-icon = { version = "0.19", default-features = false }
+image = { version = "0.25", default-features = false, features = ["png"] }
+zip = { version = "0.6", default-features = false, features = ["deflate"], optional = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_System_LibraryLoader", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging"] }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+strip = true

@@ -1,0 +1,18 @@
+[package]
+name = "psd"
+version = "0.3.5"
+authors = ["Chinedu Francis Nwafili <frankie.nwafili@gmail.com>"]
+description = "A Rust API for parsing and working with PSD files."
+keywords = ["psd", "photoshop", "texture", "png", "image"]
+license = "MIT/Apache-2.0"
+repository = "https://github.com/chinedufn/psd"
+edition = "2018"
+
+[dependencies]
+thiserror = "1"
+flate2 = "1"
+
+[dev-dependencies]
+anyhow = "1"
+
+
